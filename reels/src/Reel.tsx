@@ -115,6 +115,8 @@ export const CaptionPage: React.FC<{
           textShadow: "0 8px 24px rgba(0,0,0,0.55)",
           transform: `scale(${scale})`,
           whiteSpace: "pre-wrap",
+          // Korean: wrap between words, never inside one.
+          wordBreak: "keep-all",
         }}
       >
         {tokens.map((t, i) => {
