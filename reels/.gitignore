@@ -9,3 +9,5 @@ out
 # Per-reel working files (made by scripts/make-reel.sh)
 public/reel/
 subs/
+public/short/*.whisperx.json
+public/short/voice.segments.json
