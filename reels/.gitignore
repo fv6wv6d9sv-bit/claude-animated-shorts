@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Per-reel working files (made by scripts/make-reel.sh)
+public/reel/
+subs/

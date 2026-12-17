@@ -16,6 +16,7 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 | `references/STYLE_BIBLE.md` | The script and visual formula measured from 20 reference shorts |
 | `references/reports/` | Seven measured reports: motion, depth, textures, characters, lighting, outlines, grade |
 | `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
+| `reels/` | 클로드 릴스 세트: Remotion + WhisperX + FFmpeg + MCP for Blender + CosyVoice. 대본 → 목소리 → 9:16 → 단어 자막 → 렌더. 설명은 [`reels/README-KO.md`](reels/README-KO.md) |
 | `references/sheets/` | 20 contact sheets, one per reference short, 60 frames each (1,200 frames) |
 
 ## Install
