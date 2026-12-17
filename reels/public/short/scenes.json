@@ -1,0 +1,12 @@
+[
+ {"start": 0.0,   "end": 4.17,  "title": "아는 척 가능한 3가지", "colors": ["#6a11cb", "#2575fc"],
+  "items": [{"emoji": "🤓", "at": 0.2}]},
+ {"start": 4.17,  "end": 13.26, "title": "#1 바나나의 정체", "colors": ["#f7971e", "#ffd200"],
+  "items": [{"emoji": "🍌", "at": 6.1}, {"emoji": "🍓", "at": 10.45, "cross": true}]},
+ {"start": 13.26, "end": 19.07, "title": "#2 안 썩는 음식", "colors": ["#f12711", "#f5af19"],
+  "items": [{"emoji": "🍯", "at": 14.15}, {"emoji": "🏺", "at": 15.75}]},
+ {"start": 19.07, "end": 23.0,  "title": "#3 심장이 3개", "colors": ["#00c6ff", "#0072ff"],
+  "items": [{"emoji": "🐙", "at": 20.15}, {"emoji": "💙", "at": 21.6}]},
+ {"start": 23.0,  "end": 26.04, "title": "구독하고 더 알아가기", "colors": ["#ff416c", "#ff4b2b"],
+  "items": [{"emoji": "🔔", "at": 24.75}]}
+]

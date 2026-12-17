@@ -1,0 +1,275 @@
+[
+ {
+  "text": "이",
+  "startMs": 382,
+  "endMs": 462,
+  "timestampMs": 422,
+  "confidence": 1.0
+ },
+ {
+  "text": " 세",
+  "startMs": 563,
+  "endMs": 724,
+  "timestampMs": 643,
+  "confidence": 0.999
+ },
+ {
+  "text": " 가지",
+  "startMs": 744,
+  "endMs": 1086,
+  "timestampMs": 915,
+  "confidence": 0.871
+ },
+ {
+  "text": " 알면,",
+  "startMs": 1226,
+  "endMs": 1789,
+  "timestampMs": 1507,
+  "confidence": 0.991
+ },
+ {
+  "text": " 어디",
+  "startMs": 2050,
+  "endMs": 2292,
+  "timestampMs": 2171,
+  "confidence": 0.799
+ },
+ {
+  "text": " 가서",
+  "startMs": 2332,
+  "endMs": 2593,
+  "timestampMs": 2462,
+  "confidence": 0.894
+ },
+ {
+  "text": " 아는",
+  "startMs": 2674,
+  "endMs": 2895,
+  "timestampMs": 2784,
+  "confidence": 0.73
+ },
+ {
+  "text": " 척",
+  "startMs": 2975,
+  "endMs": 3096,
+  "timestampMs": 3035,
+  "confidence": 0.833
+ },
+ {
+  "text": " 가능합니다.",
+  "startMs": 3216,
+  "endMs": 3920,
+  "timestampMs": 3568,
+  "confidence": 0.833
+ },
+ {
+  "text": " 첫째,",
+  "startMs": 5072,
+  "endMs": 5493,
+  "timestampMs": 5282,
+  "confidence": 0.938
+ },
+ {
+  "text": " 바나나는",
+  "startMs": 6114,
+  "endMs": 6816,
+  "timestampMs": 6465,
+  "confidence": 0.908
+ },
+ {
+  "text": " 사실",
+  "startMs": 7157,
+  "endMs": 7578,
+  "timestampMs": 7367,
+  "confidence": 0.95
+ },
+ {
+  "text": " 베리입니다.",
+  "startMs": 7758,
+  "endMs": 8560,
+  "timestampMs": 8159,
+  "confidence": 0.654
+ },
+ {
+  "text": " 그런데",
+  "startMs": 9402,
+  "endMs": 9943,
+  "timestampMs": 9672,
+  "confidence": 0.94
+ },
+ {
+  "text": " 딸기는",
+  "startMs": 10484,
+  "endMs": 11066,
+  "timestampMs": 10775,
+  "confidence": 0.932
+ },
+ {
+  "text": " 베리가",
+  "startMs": 11366,
+  "endMs": 11928,
+  "timestampMs": 11647,
+  "confidence": 0.93
+ },
+ {
+  "text": " 아니에요.",
+  "startMs": 12008,
+  "endMs": 13010,
+  "timestampMs": 12509,
+  "confidence": 0.963
+ },
+ {
+  "text": " 둘째,",
+  "startMs": 13561,
+  "endMs": 13963,
+  "timestampMs": 13762,
+  "confidence": 0.956
+ },
+ {
+  "text": " 꿀은",
+  "startMs": 14203,
+  "endMs": 14424,
+  "timestampMs": 14313,
+  "confidence": 0.72
+ },
+ {
+  "text": " 썩지",
+  "startMs": 14525,
+  "endMs": 14785,
+  "timestampMs": 14655,
+  "confidence": 0.784
+ },
+ {
+  "text": " 않습니다.",
+  "startMs": 14826,
+  "endMs": 15408,
+  "timestampMs": 15117,
+  "confidence": 0.968
+ },
+ {
+  "text": " 이집트",
+  "startMs": 15789,
+  "endMs": 16150,
+  "timestampMs": 15969,
+  "confidence": 0.985
+ },
+ {
+  "text": " 무덤에서",
+  "startMs": 16231,
+  "endMs": 16753,
+  "timestampMs": 16492,
+  "confidence": 0.881
+ },
+ {
+  "text": " 삼천",
+  "startMs": 16853,
+  "endMs": 17214,
+  "timestampMs": 17033,
+  "confidence": 0.892
+ },
+ {
+  "text": " 년",
+  "startMs": 17315,
+  "endMs": 17435,
+  "timestampMs": 17375,
+  "confidence": 0.893
+ },
+ {
+  "text": " 된",
+  "startMs": 17555,
+  "endMs": 17676,
+  "timestampMs": 17615,
+  "confidence": 0.667
+ },
+ {
+  "text": " 꿀이",
+  "startMs": 17816,
+  "endMs": 17997,
+  "timestampMs": 17906,
+  "confidence": 0.589
+ },
+ {
+  "text": " 나왔어요.",
+  "startMs": 18057,
+  "endMs": 18820,
+  "timestampMs": 18438,
+  "confidence": 0.799
+ },
+ {
+  "text": " 셋째,",
+  "startMs": 19573,
+  "endMs": 19915,
+  "timestampMs": 19744,
+  "confidence": 1.0
+ },
+ {
+  "text": " 문어는",
+  "startMs": 20176,
+  "endMs": 20498,
+  "timestampMs": 20337,
+  "confidence": 0.863
+ },
+ {
+  "text": " 심장이",
+  "startMs": 20598,
+  "endMs": 20960,
+  "timestampMs": 20779,
+  "confidence": 0.643
+ },
+ {
+  "text": " 세",
+  "startMs": 21041,
+  "endMs": 21222,
+  "timestampMs": 21131,
+  "confidence": 0.949
+ },
+ {
+  "text": " 개고,",
+  "startMs": 21242,
+  "endMs": 21463,
+  "timestampMs": 21352,
+  "confidence": 0.726
+ },
+ {
+  "text": " 피는",
+  "startMs": 21644,
+  "endMs": 21825,
+  "timestampMs": 21734,
+  "confidence": 0.78
+ },
+ {
+  "text": " 파란색입니다.",
+  "startMs": 21926,
+  "endMs": 22750,
+  "timestampMs": 22338,
+  "confidence": 0.85
+ },
+ {
+  "text": " 하나라도",
+  "startMs": 23282,
+  "endMs": 23664,
+  "timestampMs": 23473,
+  "confidence": 0.932
+ },
+ {
+  "text": " 몰랐다면,",
+  "startMs": 23745,
+  "endMs": 24429,
+  "timestampMs": 24087,
+  "confidence": 0.996
+ },
+ {
+  "text": " 구독",
+  "startMs": 24792,
+  "endMs": 25054,
+  "timestampMs": 24923,
+  "confidence": 0.936
+ },
+ {
+  "text": " 눌러주세요.",
+  "startMs": 25315,
+  "endMs": 25839,
+  "timestampMs": 25577,
+  "confidence": 0.648
+ }
+]

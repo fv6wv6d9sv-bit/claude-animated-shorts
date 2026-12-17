@@ -48,7 +48,7 @@ export const calculateReelMetadata: CalculateMetadataFunction<
   };
 };
 
-type Page = {
+export type Page = {
   startMs: number;
   durationMs: number;
   tokens: { text: string; fromMs: number; toMs: number }[];
@@ -56,7 +56,7 @@ type Page = {
 
 // Group words into on-screen pages. A page ends at a sentence end (. ? ! 。 …),
 // at a pause of 400 ms+, or once it has lasted `pageMs`.
-const makePages = (captions: Caption[], pageMs: number): Page[] => {
+export const makePages = (captions: Caption[], pageMs: number): Page[] => {
   const pages: Page[] = [];
   let cur: Page | null = null;
   captions.forEach((c, i) => {
@@ -81,10 +81,12 @@ const makePages = (captions: Caption[], pageMs: number): Page[] => {
   return pages;
 };
 
-const CaptionPage: React.FC<{
+export const CaptionPage: React.FC<{
   tokens: { text: string; fromMs: number; toMs: number }[];
   startMs: number;
-}> = ({ tokens, startMs }) => {
+  // Vertical centre of the caption block, px from the top. Default: middle of the frame.
+  top?: number;
+}> = ({ tokens, startMs, top }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const nowMs = startMs + (frame / fps) * 1000;
@@ -92,7 +94,13 @@ const CaptionPage: React.FC<{
   const scale = interpolate(pop, [0, 1], [0.85, 1]);
 
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+    <AbsoluteFill
+      style={
+        top === undefined
+          ? { justifyContent: "center", alignItems: "center" }
+          : { alignItems: "center", top: top - 200, height: 400, justifyContent: "center" }
+      }
+    >
       <div
         style={{
           width: 920,
@@ -110,7 +118,9 @@ const CaptionPage: React.FC<{
         }}
       >
         {tokens.map((t, i) => {
-          const active = nowMs >= t.fromMs && nowMs < t.toMs;
+          // Lit from this word's start until the next word starts (one word at a time).
+          const until = tokens[i + 1]?.fromMs ?? t.toMs;
+          const active = nowMs >= t.fromMs && nowMs < until;
           return (
             <span key={i} style={{ color: active ? "#FFE14D" : "white" }}>
               {t.text}

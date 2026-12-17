@@ -15,6 +15,7 @@ AINOW 가이드북 338화 「클로드로 영상 만드는 오픈소스 TOP 5」
 | 4 | MCP for Blender | 말로 시키는 3D 장면(B컷) | `.mcp.json` |
 | 5 | CosyVoice | 대본 → 한국어 내레이션 | `scripts/cosyvoice_tts.py` |
 | 전체 | 한 번에 | 위 단계를 이어서 릴스 한 편 | `scripts/make-reel.sh` |
+| 쇼츠 | 「몰랐던 사실」 템플릿 | 대본 → 목소리 → 강제 정렬 자막 → 이모지 장면 | `scripts/make-short.sh`, `src/FactShort.tsx` |
 
 ## 설치 (내 컴퓨터에서 한 번)
 
@@ -73,6 +74,19 @@ scripts/make-reel.sh --audio voice.wav --video 배경.mp4 --lang ko --out out/re
 - `--video`만 주면 영상 속 말소리로 자막을 만들어요.
 - `--audio`만 주면 검은 배경에 자막만 나와요.
 - 미리 보고 고치려면 `npm run dev` (Remotion Studio). 자막 모양은 `src/Reel.tsx`의 `CaptionPage`에 있어요.
+
+## 유튜브 쇼츠 템플릿: 「몰랐던 사실」 (`FactShort`)
+
+장면마다 그라데이션 배경, 제목 칩, 말에 맞춰 튀어나오는 큰 이모지, 단어 자막, 위쪽 진행 바가 들어가요. 촬영본이나 스톡 영상 없이 26초 쇼츠 한 편을 CPU에서 약 3분 만에 만들어요.
+
+```bash
+source ../.venv-whisperx/bin/activate
+scripts/make-short.sh examples/fact-short/script.txt examples/fact-short/scenes.json out/short.mp4
+```
+- `script.txt`: 한 줄이 장면 하나예요.
+- `scenes.json`: 장면별 제목, 색 두 개, 이모지와 이모지가 나오는 시각(초)이에요. 처음 한 번 돌린 뒤 `public/short/captions.json`의 단어 시각을 보고 맞추면 돼요. `"cross": true`를 넣으면 빨간 X가 그어져요.
+- 이미 대본이 있으니 받아쓰기 대신 `scripts/align_script.py`(WhisperX 강제 정렬)로 대본 글자 그대로 자막을 만들어요.
+- 마지막에 소리 크기를 유튜브 기준(-14 LUFS)으로 맞춰요.
 
 ## 따로 쓰기 (가이드북의 명령 그대로)
 

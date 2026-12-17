@@ -25,6 +25,9 @@ def main() -> None:
     ap.add_argument("--prompt-wav", help="reference voice wav (default: CosyVoice sample)")
     ap.add_argument("--cosyvoice-dir", default=os.environ.get("COSYVOICE_DIR", str(Path.home() / "tools/CosyVoice")))
     ap.add_argument("--model", default="pretrained_models/CosyVoice2-0.5B")
+    ap.add_argument("--lines", action="store_true",
+                    help="one line = one segment; also writes <out>.segments.json with each line's start/end (s)")
+    ap.add_argument("--gap", type=float, default=0.25, help="silence between lines in --lines mode (s)")
     args = ap.parse_args()
 
     root = Path(args.cosyvoice_dir).expanduser().resolve()
@@ -33,18 +36,32 @@ def main() -> None:
     import torch  # noqa: E402
     import torchaudio  # noqa: E402
 
-    text = Path(args.text).read_text(encoding="utf-8") if Path(args.text).is_file() else args.text
-    text = " ".join(text.split())
+    raw = Path(args.text).read_text(encoding="utf-8") if Path(args.text).is_file() else args.text
+    lines = [" ".join(l.split()) for l in raw.splitlines() if l.strip()] if args.lines else [" ".join(raw.split())]
     prompt = args.prompt_wav or str(root / "asset/zero_shot_prompt.wav")
 
     model = AutoModel(model_dir=str(root / args.model))
-    chunks = [
-        out["tts_speech"]
-        for out in model.inference_cross_lingual(LANG_TAGS[args.lang] + text, prompt, stream=False)
-    ]
-    wav = torch.cat(chunks, dim=1)
-    torchaudio.save(args.out, wav, model.sample_rate)
-    print(f"{args.out}: {wav.shape[1] / model.sample_rate:.1f} s")
+    sr = model.sample_rate
+    gap = torch.zeros(1, int(sr * args.gap)) if args.lines else None
+    parts, segments, t = [], [], 0.0
+    for i, line in enumerate(lines):
+        chunks = [o["tts_speech"] for o in model.inference_cross_lingual(LANG_TAGS[args.lang] + line, prompt, stream=False)]
+        wav = torch.cat(chunks, dim=1)
+        if gap is not None and i > 0:
+            parts.append(gap)
+            t += args.gap
+        parts.append(wav)
+        segments.append({"text": line, "start": round(t, 3), "end": round(t + wav.shape[1] / sr, 3)})
+        t += wav.shape[1] / sr
+        print(f"[{i + 1}/{len(lines)}] {wav.shape[1] / sr:.1f} s  {line}")
+    full = torch.cat(parts, dim=1)
+    torchaudio.save(args.out, full, sr)
+    if args.lines:
+        import json
+        seg_path = str(Path(args.out).with_suffix("")) + ".segments.json"
+        json.dump(segments, open(seg_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"segments -> {seg_path}")
+    print(f"{args.out}: {full.shape[1] / sr:.1f} s")
 
 
 if __name__ == "__main__":
